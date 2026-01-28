@@ -1,0 +1,197 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Cork.master.cs" Inherits="AMSAMedi.Cork" %>
+
+<!DOCTYPE html>
+
+<html>
+<head runat="server">
+    <title>AMSA Medi</title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+     <!-- Bootstrap CSS -->
+<%-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+ <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet" />
+ <link href="/Content/Site.css" rel="stylesheet" />
+
+
+--%>
+
+
+   <link href="Content/cork/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+<%--  <link href="~/Content/font-awesome.css" rel="stylesheet">--%>
+    <link href="~/Content/all.min.css" rel="stylesheet">
+ <link href="Content/cork/bootstrap/css/bootstrap-icons.css" rel="stylesheet" type="text/css" />
+ <link href="Content/Site.css" rel="stylesheet" />
+
+<!-- Custom CSS -->
+<style>
+
+    /* Custom styles for the navbar */
+    .navbar {
+        background-color: #fff;
+        border-bottom: 1px solid #ddd;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Add shadow to navbar */
+    }
+
+    .navbar-brand {
+        font-weight: bold;
+        color: #000;
+    }
+
+    .navbar-nav {
+        margin-left: 50px;
+    }
+
+        .navbar-nav .nav-link {
+            color: #000;
+            font-weight: 500;
+            margin-left: 2px;
+        }
+
+    .btn-custom-green {
+        background-color: #4CAF50;
+        color: #fff;
+        border-radius: 5px;
+        margin-right: 15px;
+        padding: 5px 20px; /* Adjust padding to change height and width */
+    }
+
+    .btn-custom-orange {
+        background-color: #FF5722;
+        color: #fff;
+        border-radius: 5px;
+        padding: 5px 20px; /* Adjust padding to change height and width */
+    }
+
+    .navbar-nav .nav-link:hover {
+        text-decoration: none; /* Disable underline */
+        color: orange; /* Change text color to orange */
+        transition: color 0.3s ease; /* Smooth transition effect */
+    }
+    /* Main content background */
+    main {
+        background-color: white; /* Light grey background */
+        padding: 20px;
+        border-radius: 0px;
+    }
+    /* Side Navbar on small screens */
+    @media (max-width: 768px) {
+        .navbar-collapse {
+            display: flex; /* Enables flexbox layout */
+            flex-direction: column; /* Arranges the flex items vertically */
+            align-items: flex-start; /* Aligns items to the top of the container */
+            padding: 0px; /* Removes any internal padding around the content */
+            background-color: #fff; /* Sets the background color to white */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow around the container */
+        }
+
+        .navbar-nav {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+            .navbar-nav .nav-link {
+                margin: 5px 0;
+                text-align: left;
+                padding: 10px;
+                width: 80%;
+                background-color: #f8f9fa;
+                border-radius: 5px;
+                box-sizing: border-box; /* Ensures padding doesn't overflow width */
+            }
+
+        .btn-custom-green,
+        .btn-custom-orange {
+            width: 80%; /* Make buttons full width */
+            text-align: center;
+            padding: 10px; /* Adjust padding for better appearance */
+            margin: 5px 0; /* Add margin for spacing between buttons */
+            box-sizing: border-box; /* Ensures padding doesn't overflow width */
+        }
+    }
+
+    .navbar-toggler {
+        padding: 0.25rem 0.5rem; /* Adjust padding for smaller size */
+        font-size: 0.875rem; /* Adjust font size for smaller icon */
+        border: 1px solid #ccc; /* Optional: adjust border thickness */
+        margin: 5px;
+    }
+
+    .navbar-toggler-icon {
+        width: 20px; /* Set custom width */
+        height: 20px; /* Set custom height */
+    }
+</style>
+</head>
+<body>
+    <form id="form1" runat="server">
+
+
+        <!-- Place ScriptManager here -->
+        <asp:ScriptManager ID="ScriptManager1" runat="server" />
+
+        <div>
+           
+             <!-- Navbar -->
+ <nav class="navbar navbar-expand-lg">
+     <div class="container-fluid">
+         <a class="navbar-brand" href="#">
+             <img src="Content/Images/logo.png" alt="Logo" width="30" height="30" class="d-inline-block align-top" />
+             ArcelorMittal South Africa
+         </a>
+         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+             <span class="navbar-toggler-icon"></span>
+         </button>
+         <div class="collapse navbar-collapse" id="navbarNav">
+             <ul class="navbar-nav">
+                 <li class="nav-item">
+                     <a class="btn btn-custom-green" href="https://opentext.iscor.com/otcs/cs.exe?func=ll&objid=101664469&objAction=browse"><i class="fa fa-home"></i> Content Server</a>
+                 </li>
+                 <li class="nav-item">
+                     <a class="btn btn-custom-orange" href="https://opentext.iscor.com/otcs/cs.exe?func=ll&objId=102856984&objAction=RunReport">Summary Report </a>
+                 </li>
+             </ul>
+             <ul class="navbar-nav me-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="javascript:void(0);" onclick="resetApplication()">
+                        <i class="fas fa-refresh"></i> Reset
+                    </a>
+                </li>
+            </ul>
+
+         </div>
+     </div>
+ </nav>
+
+ <!-- Main Content -->
+ <main>
+      <asp:ContentPlaceHolder ID="MainContent" runat="server">
+      </asp:ContentPlaceHolder>
+
+      <asp:ContentPlaceHolder ID="LandingPage" runat="server">
+      </asp:ContentPlaceHolder>
+ </main>
+
+ <!-- Footer -->
+ <footer class="text-center mt-4">
+     <p>&copy; AMSA MEDICAL STATION - 2025</p>
+ </footer>
+
+        </div>
+    </form>
+
+
+ <!-- Bootstrap JS -->
+<script src="Content/cork/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script>
+    function resetApplication() {
+        if (confirm("Are you sure you want to reset the application?")) {
+            // Redirect to reset the application
+            window.location.href = '/index.aspx?reset=true';
+        }
+    }
+    </script>
+</body>
+</html>
